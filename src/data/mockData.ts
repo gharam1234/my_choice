@@ -1,4 +1,43 @@
-import { ChoiceEntry, AudioTrack, ReframingNote, UserStats, UserIdentity, WhatIHaveVsAmItem, AffirmationStory } from '../types';
+import { ChoiceEntry, AudioTrack, ReframingNote, UserStats, UserIdentity, WhatIHaveVsAmItem, AffirmationStory, SomaticActionRoutine, ABCDEJournalNote } from '../types';
+
+export const INITIAL_ABCDE_NOTES: ABCDEJournalNote[] = [
+  {
+    id: 'abcde-1',
+    adversity: '포트폴리오 작성을 하려고 노트북을 켰다.',
+    belief: '포트폴리오가 너무 허접해. 제출해 봤자 거절당하고 남들에게 망신만 당할 거야.',
+    consequence: '불안해지고 답답해서 유튜브를 보며 3시간 동안 미루고 시간을 허비함.',
+    disputation: '지금 제출 준비 단계일 뿐인데 내 뇌가 거절이 두려워 100% 진짜인 것처럼 과장하고 있다. 부족한 게 있다면 수정하면 될 뿐, 내 존재 가치가 구겨지는 것은 아니다.',
+    energizedStory: '타인에게 평가받기 위해 억지로 만드는 것이 아니라, 나의 성장과 내 삶의 자율성을 확립하기 위해 오늘 한 페이지를 내 힘으로 완성하기로 선택한다.',
+    createdAt: '2026-08-03',
+  },
+];
+
+export const INITIAL_SOMATIC_ROUTINES: SomaticActionRoutine[] = [
+  {
+    id: 'somatic-1',
+    triggerEmotion: '💥 화/분노가 올라올 때',
+    somaticAnchor: '👣 발바닥이 바닥에 닿는 느낌 & 턱/어깨 힘 10초 풀기',
+    valueAction: '🤝 "존중"의 마음으로 "제가 놓친 부분이 어디인지 정확히 여쭤봐도 될까요?" 질문 1개 하기',
+    coreValue: '존중 & 소통',
+    createdAt: '2026-08-03',
+  },
+  {
+    id: 'somatic-2',
+    triggerEmotion: '😰 불안/걱정이 떠오를 때',
+    somaticAnchor: '🫁 가슴과 배가 호흡으로 움직이는 감각 10초 관찰하기',
+    valueAction: '📈 "성장"을 위해 회피하려던 핵심 포트폴리오 작업 2분만 일단 시작하기',
+    coreValue: '직업적 성장',
+    createdAt: '2026-08-03',
+  },
+  {
+    id: 'somatic-3',
+    triggerEmotion: '😔 자기비난("난 왜 이 모양이지?")이 들 때',
+    somaticAnchor: '🫀 가슴 위에 손을 얹고 체온과 두근거림 느끼기',
+    valueAction: '❤️ "연민"의 마음으로 "행동의 실수와 내 존재 가치는 별개다"라고 말해주기',
+    coreValue: '자기 연민',
+    createdAt: '2026-08-03',
+  },
+];
 
 export const HOTLINK_IMAGES = {
   avatar1: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCIHs0liwB0CXmBadZjuAXGUUvKNGqoaJ5NylnqAlda9arAGzXrytOiNPvG906QZ8fzHWcrDjXmg7a7QW7CLM46CPV0R2mtLJ2P_7sU0-38CnLN0SB_hjeQyFAYiba_Bhz3NFc94z8DP1YVV6JK6K3Himxt6fQYg3O_LN5mAQ-Wi_kfLwk1mUqm15_gPMQ08o925VBQPHEQMRXDk4qOe8uJ32csJlyRLrBLv80Hj10WRYesLmAMYAH5',

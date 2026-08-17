@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { TabType, ChoiceEntry, ReframingNote, UserStats, UserIdentity, WhatIHaveVsAmItem, AffirmationStory, ValueConflict } from './types';
-import { INITIAL_CHOICES, INITIAL_REFRAMINGS, INITIAL_USER_STATS, INITIAL_USER_IDENTITY, INITIAL_WHAT_I_HAVE_VS_AM, INITIAL_AFFIRMATION_STORIES } from './data/mockData';
+import { TabType, ChoiceEntry, ReframingNote, UserStats, UserIdentity, WhatIHaveVsAmItem, AffirmationStory, ValueConflict, SomaticActionRoutine, ABCDEJournalNote } from './types';
+import { INITIAL_CHOICES, INITIAL_REFRAMINGS, INITIAL_USER_STATS, INITIAL_USER_IDENTITY, INITIAL_WHAT_I_HAVE_VS_AM, INITIAL_AFFIRMATION_STORIES, INITIAL_SOMATIC_ROUTINES, INITIAL_ABCDE_NOTES } from './data/mockData';
 import { Header } from './components/Header';
 import { BottomNav } from './components/BottomNav';
 import { HomeView } from './components/HomeView';
@@ -17,6 +17,8 @@ import { SelfWorthNoteModal } from './components/SelfWorthNoteModal';
 import { AffirmationStudioView } from './components/AffirmationStudioView';
 import { GrowthTimelineView } from './components/GrowthTimelineView';
 import { ValueConflictClinicModal } from './components/ValueConflictClinicModal';
+import { SomaticActionModal } from './components/SomaticActionModal';
+import { ABCDEStoryJournalModal } from './components/ABCDEStoryJournalModal';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>('home');
@@ -26,10 +28,14 @@ export default function App() {
   const [showIdentitySetupModal, setShowIdentitySetupModal] = useState<boolean>(false);
   const [showSelfWorthNoteModal, setShowSelfWorthNoteModal] = useState<boolean>(false);
   const [showValueConflictModal, setShowValueConflictModal] = useState<boolean>(false);
+  const [showSomaticModal, setShowSomaticModal] = useState<boolean>(false);
+  const [showABCDEModal, setShowABCDEModal] = useState<boolean>(false);
 
   const [userIdentity, setUserIdentity] = useState<UserIdentity>(INITIAL_USER_IDENTITY);
   const [whatIHaveVsAmItems, setWhatIHaveVsAmItems] = useState<WhatIHaveVsAmItem[]>(INITIAL_WHAT_I_HAVE_VS_AM);
   const [affirmationStories, setAffirmationStories] = useState<AffirmationStory[]>(INITIAL_AFFIRMATION_STORIES);
+  const [somaticRoutines, setSomaticRoutines] = useState<SomaticActionRoutine[]>(INITIAL_SOMATIC_ROUTINES);
+  const [abcdeNotes, setAbcdeNotes] = useState<ABCDEJournalNote[]>(INITIAL_ABCDE_NOTES);
   const [choices, setChoices] = useState<ChoiceEntry[]>(INITIAL_CHOICES);
   const [reframings, setReframings] = useState<ReframingNote[]>(INITIAL_REFRAMINGS);
   const [stats, setStats] = useState<UserStats>(INITIAL_USER_STATS);
@@ -69,6 +75,22 @@ export default function App() {
     }));
   };
 
+  const handleAddSomaticRoutine = (newRoutine: SomaticActionRoutine) => {
+    setSomaticRoutines([newRoutine, ...somaticRoutines]);
+    setStats((prev) => ({
+      ...prev,
+      autonomyIndex: Math.min(100, prev.autonomyIndex + 3),
+    }));
+  };
+
+  const handleAddABCDEJournalNote = (newNote: ABCDEJournalNote) => {
+    setAbcdeNotes([newNote, ...abcdeNotes]);
+    setStats((prev) => ({
+      ...prev,
+      autonomyIndex: Math.min(100, prev.autonomyIndex + 4),
+    }));
+  };
+
   const handleFetchNewInsight = async () => {
     setIsLoadingInsight(true);
     try {
@@ -76,33 +98,29 @@ export default function App() {
       if (res.ok) {
         // AI insight triggered
       }
-    } catch (e) {
-      // Ignore
     } finally {
       setIsLoadingInsight(false);
     }
   };
 
-  const isDarkMode = activeTab === 'meditation';
-
   return (
-    <div
-      className={`min-h-screen flex flex-col font-sans transition-colors duration-500 pt-[72px] pb-[88px] md:pb-0 ${
-        isDarkMode ? 'bg-primary text-on-primary' : 'bg-background text-on-background'
-      }`}
-    >
+    <div className="min-h-screen flex flex-col font-sans bg-background text-on-background pt-[72px] pb-[88px] md:pb-0 relative">
       {/* Top Header */}
       <Header
         userIdentity={userIdentity}
-        darkMode={isDarkMode}
+        activeTab={activeTab}
+        onTabChange={(tab) => setActiveTab(tab)}
+        darkMode={false}
         onOpenInsights={() => setShowInsightsModal(true)}
         onOpenMorningChoice={() => setShowMorningOverlay(true)}
-        onOpenIdentitySetup={() => setShowIdentitySetupModal(true)}
+        onOpenIdentitySetup={() => setShowIdentitySetupModal(false)}
         onOpenSelfWorthNote={() => setShowSelfWorthNoteModal(true)}
+        onOpenSomaticModal={() => setShowSomaticModal(true)}
+        onOpenABCDEModal={() => setShowABCDEModal(true)}
       />
 
-      {/* Main Content Area */}
-      <main className="flex-1 flex flex-col">
+      {/* Main View Navigation Content */}
+      <main className="flex-grow flex flex-col w-full">
         {activeTab === 'home' && (
           <HomeView
             stats={stats}
@@ -110,44 +128,41 @@ export default function App() {
             onStartEmergencyReframing={() => setActiveTab('notes')}
             onOpenIdentitySetup={() => setShowIdentitySetupModal(true)}
             onOpenSelfWorthNote={() => setShowSelfWorthNoteModal(true)}
+            onOpenABCDEModal={() => setShowABCDEModal(true)}
             onFetchNewInsight={handleFetchNewInsight}
             isLoadingInsight={isLoadingInsight}
           />
         )}
-
         {activeTab === 'studio' && (
           <AffirmationStudioView
             onSaveStory={handleSaveAffirmationStory}
             onOpenClinic={() => setShowValueConflictModal(true)}
           />
         )}
-
         {activeTab === 'notes' && (
           <ReframingView
             savedReframings={reframings}
             onSaveReframing={handleSaveReframing}
+            onOpenABCDEModal={() => setShowABCDEModal(true)}
           />
         )}
-
         {activeTab === 'timeline' && (
           <GrowthTimelineView stories={affirmationStories} />
         )}
-
         {activeTab === 'tracker' && (
           <TrackerView
             choices={choices}
             onOpenAddModal={() => setShowAddChoiceModal(true)}
           />
         )}
-
         {activeTab === 'meditation' && <MeditationView />}
       </main>
 
-      {/* Bottom & Desktop Navigation */}
+      {/* Bottom Navigation */}
       <BottomNav
         activeTab={activeTab}
         onTabChange={(tab) => setActiveTab(tab)}
-        darkMode={isDarkMode}
+        darkMode={false}
       />
 
       {/* Identity Setup Modal */}
@@ -175,6 +190,22 @@ export default function App() {
           onClose={() => setShowSelfWorthNoteModal(false)}
         />
       )}
+
+      {/* Somatic Action Routine Builder Modal */}
+      <SomaticActionModal
+        isOpen={showSomaticModal}
+        onClose={() => setShowSomaticModal(false)}
+        routines={somaticRoutines}
+        onAddRoutine={handleAddSomaticRoutine}
+      />
+
+      {/* ABCDE Story Journal Modal */}
+      <ABCDEStoryJournalModal
+        isOpen={showABCDEModal}
+        onClose={() => setShowABCDEModal(false)}
+        notes={abcdeNotes}
+        onAddNote={handleAddABCDEJournalNote}
+      />
 
       {/* Morning Choice Affirmation Overlay */}
       {showMorningOverlay && (

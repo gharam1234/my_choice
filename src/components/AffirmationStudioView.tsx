@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AffirmationCategory, AffirmationStory } from '../types';
-import { Sparkles, ArrowRight, ArrowLeft, Lock, CheckCircle2, Scale, Eye, Volume2, ShieldCheck, Heart, Briefcase, Activity, Smile } from 'lucide-react';
+import { Sparkles, ArrowRight, ArrowLeft, Lock, Scale, Eye, ShieldCheck, Heart, Briefcase, Activity, Smile } from 'lucide-react';
 
 interface AffirmationStudioViewProps {
   onSaveStory: (story: AffirmationStory) => void;
@@ -86,7 +86,6 @@ export const AffirmationStudioView: React.FC<AffirmationStudioViewProps> = ({
     setIsSealedCompleted(true);
 
     setTimeout(() => {
-      // Reset form
       setIsSealedCompleted(false);
       setStep(1);
       setStep1Value('');
@@ -95,25 +94,28 @@ export const AffirmationStudioView: React.FC<AffirmationStudioViewProps> = ({
     }, 2500);
   };
 
+  // Focus Mode: 종이 결 안의 짙은 잉크 도배 (다크모스 잔재 없음)
   return (
     <div
       className={`flex-grow flex flex-col items-center justify-start pt-4 pb-20 px-5 md:px-10 max-w-4xl mx-auto w-full transition-colors duration-500 ${
-        isFocusMode ? 'bg-slate-950 text-slate-100 min-h-screen inset-0 z-50 fixed overflow-y-auto pt-8' : ''
+        isFocusMode ? 'bg-ink min-h-screen inset-0 z-50 fixed overflow-y-auto pt-8 text-paper' : ''
       }`}
     >
-      {/* Top Bar for Focus Mode & Value Conflict Trigger */}
-      <div className="w-full mb-6 flex flex-wrap items-center justify-between gap-3 bg-emerald-900/10 border border-emerald-800/20 p-4 rounded-3xl">
-        <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-emerald-700" />
-          <h2 className="text-base font-bold text-emerald-900 dark:text-emerald-300">
-            01. 셀프 어퍼메이션 훈련 스튜디오 (Affirmation Studio)
+      {/* Top Bar — Studio Title & Utility Actions */}
+      <div className="w-full mb-6 flex flex-wrap items-center justify-between gap-3 bg-paper-deep border border-outline p-4">
+        <div className="flex items-center gap-3">
+          <Sparkles className="w-5 h-5 text-ink" />
+          <h2 className="text-base font-bold text-ink font-serif">
+            01. 셀프 어퍼메이션 스튜디오
           </h2>
         </div>
 
         <div className="flex items-center gap-2">
           <button
             onClick={onOpenClinic}
-            className="px-3.5 py-1.5 rounded-xl bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center gap-1.5 hover:bg-amber-500/25 transition-all cursor-pointer"
+            className="px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-paper text-ink border border-outline"
+            onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'var(--color-paper-container)'; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'var(--color-paper)'; }}
           >
             <Scale className="w-3.5 h-3.5" />
             <span>가치 충돌 클리닉</span>
@@ -121,10 +123,10 @@ export const AffirmationStudioView: React.FC<AffirmationStudioViewProps> = ({
 
           <button
             onClick={() => setIsFocusMode(!isFocusMode)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
               isFocusMode
-                ? 'bg-emerald-600 text-white shadow-md'
-                : 'bg-emerald-700/10 text-emerald-800 border border-emerald-700/20 hover:bg-emerald-700/20'
+                ? 'bg-paper text-ink border border-ink'
+                : 'bg-paper text-ink-soft border border-outline'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -134,12 +136,12 @@ export const AffirmationStudioView: React.FC<AffirmationStudioViewProps> = ({
       </div>
 
       {/* Focus Mode Warm Notice */}
-      <div className="w-full mb-6 text-center text-xs text-emerald-800/80 dark:text-emerald-300/80 font-medium">
-        "잘 쓰려고 노력하거나 남에게 잘 보이려 하지 마세요. 오직 자기 자신에게 진심으로 솔직하게 작성하세요."
+      <div className={`w-full mb-8 text-center text-sm font-medium italic ${isFocusMode ? 'text-paper' : 'text-ink-soft'}`}>
+        &ldquo;잘 쓰려고 노력하거나 남에게 잘 보이려 하지 마세요. 오직 자기 자신에게 진심으로 솔직하게 작성하세요.&rdquo;
       </div>
 
-      {/* 5 Major Category Cards Selection Carousel */}
-      <div className="w-full mb-8 grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+      {/* Category Selection — 5 cards */}
+      <div className="w-full mb-8 grid grid-cols-2 sm:grid-cols-5 gap-3">
         {categoriesConfig.map((cat) => {
           const Icon = cat.icon;
           const isSelected = selectedCategory === cat.name;
@@ -150,19 +152,20 @@ export const AffirmationStudioView: React.FC<AffirmationStudioViewProps> = ({
                 setSelectedCategory(cat.name);
                 setStep(1);
               }}
-              className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between cursor-pointer ${
+              className={`p-4 border text-left transition-all flex flex-col justify-between cursor-pointer ${
                 isSelected
-                  ? 'bg-emerald-800 text-white border-emerald-800 shadow-md scale-[1.03]'
-                  : 'bg-surface border-outline/20 text-on-surface/80 hover:border-emerald-700/40 hover:bg-emerald-500/5'
+                  ? 'bg-ink text-paper border-ink'
+                  : 'bg-paper border-outline text-ink'
               }`}
+              style={{ borderRadius: '2px' }}
             >
-              <div className="flex items-center justify-between mb-2">
-                <Icon className={`w-5 h-5 ${isSelected ? 'text-white' : 'text-emerald-700'}`} />
-                {isSelected && <span className="w-2 h-2 rounded-full bg-white animate-ping"></span>}
+              <div className="flex items-center justify-between mb-3">
+                <Icon className="w-5 h-5" />
+                {isSelected && <span className="text-[10px] tracking-widest uppercase font-bold">선택됨</span>}
               </div>
               <div>
                 <h4 className="text-xs font-bold">{cat.name}</h4>
-                <p className={`text-[10px] line-clamp-1 mt-0.5 ${isSelected ? 'opacity-90' : 'text-on-surface/50'}`}>
+                <p className={`text-[10px] leading-snug mt-1 ${isSelected ? 'opacity-80' : 'text-ink-soft'}`}>
                   {cat.desc}
                 </p>
               </div>
@@ -171,43 +174,45 @@ export const AffirmationStudioView: React.FC<AffirmationStudioViewProps> = ({
         })}
       </div>
 
-      {/* Sealed Completion Success View */}
+      {/* Sealed Completion View — 유일한 잉크 도배 화면 */}
       {isSealedCompleted ? (
-        <div className="w-full bg-emerald-950 text-white rounded-3xl p-10 text-center space-y-4 animate-fade-in shadow-2xl border border-emerald-700">
-          <div className="w-16 h-16 rounded-full bg-emerald-700/40 text-emerald-300 mx-auto flex items-center justify-center border-2 border-emerald-400">
-            <Lock className="w-8 h-8 animate-bounce" />
+        <div className="w-full bg-ink text-paper p-10 text-center space-y-4 border border-ink" style={{ borderRadius: '2px' }}>
+          <div className="w-16 h-16 mx-auto flex items-center justify-center bg-paper text-ink border border-paper">
+            <Lock className="w-8 h-8" />
           </div>
-          <h3 className="text-2xl font-extrabold text-emerald-200">[{selectedCategory}] 서사가 타임캡슐로 봉인되었습니다!</h3>
-          <p className="text-sm text-emerald-300/80 max-w-md mx-auto leading-relaxed">
-            {sealedPeriod} 후 성장 타임라인에서 '과거의 나 vs 미래의 나'의 변화 스토리를 확인하실 수 있습니다. 뇌가 이 긍정 확언을 완전히 내면화하기 시작합니다.
+          <h3 className="text-2xl font-bold font-serif">[{selectedCategory}] 서사가 타임캡슐로 봉인되었습니다</h3>
+          <p className="text-sm opacity-80 max-w-md mx-auto leading-relaxed">
+            {sealedPeriod} 후 성장 타임라인에서 &lsquo;과거의 나 vs 미래의 나&rsquo;의 변화 스토리를 확인하실 수 있습니다.
           </p>
         </div>
       ) : (
         /* Guided 3-Step Writing Form */
-        <div className="w-full bg-surface border border-outline/30 rounded-3xl p-6 md:p-8 shadow-lg space-y-6">
-          {/* Category Subtitle */}
-          <div className="border-b border-outline/10 pb-4 flex items-center justify-between">
+        <div className="w-full bg-paper border border-outline p-6 md:p-8 space-y-6" style={{ borderRadius: '2px' }}>
+          {/* Header Row */}
+          <div className="border-b border-outline-variant pb-5 flex items-start justify-between gap-3">
             <div>
-              <span className="text-xs font-bold text-emerald-700 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-                선택 영역: {selectedCategory}
+              <span className="inline-block py-1 px-3 text-[10px] font-bold tracking-widest uppercase bg-paper-deep text-ink border border-outline">
+                선택 영역 — {selectedCategory}
               </span>
-              <p className="text-xs text-on-surface/70 mt-1.5 font-medium">{currentCategoryConfig.desc}</p>
+              <p className="text-xs text-ink-soft mt-2 leading-relaxed">{currentCategoryConfig.desc}</p>
             </div>
-            <div className="flex gap-1.5 text-xs font-bold text-emerald-700">
-              <span className={step === 1 ? 'underline text-emerald-900 font-extrabold' : 'opacity-40'}>Step 1</span> ·
-              <span className={step === 2 ? 'underline text-emerald-900 font-extrabold' : 'opacity-40'}>Step 2</span> ·
-              <span className={step === 3 ? 'underline text-emerald-900 font-extrabold' : 'opacity-40'}>Step 3</span>
+            <div className="flex gap-1.5 text-[10px] font-bold tracking-widest uppercase text-ink-soft shrink-0 pt-1">
+              <span className={step === 1 ? 'text-ink underline underline-offset-4' : 'opacity-40'}>Step 1</span>
+              <span className="opacity-40">·</span>
+              <span className={step === 2 ? 'text-ink underline underline-offset-4' : 'opacity-40'}>Step 2</span>
+              <span className="opacity-40">·</span>
+              <span className={step === 3 ? 'text-ink underline underline-offset-4' : 'opacity-40'}>Step 3</span>
             </div>
           </div>
 
-          {/* STEP 1: Define Value */}
+          {/* STEP 1 */}
           {step === 1 && (
-            <div className="space-y-4 animate-fade-in">
+            <div className="space-y-5">
               <div>
-                <h3 className="text-lg font-bold text-on-surface mb-1">
-                  Step 1. 가치 정의 (Define Value)
+                <h3 className="text-lg font-bold text-ink font-serif mb-1.5">
+                  Step 1. 가치 정의
                 </h3>
-                <p className="text-xs text-on-surface/70">
+                <p className="text-xs text-ink-soft">
                   [{selectedCategory}] 영역에서 나에게 가장 중요한 가치는 무엇인가요?
                 </p>
               </div>
@@ -217,36 +222,40 @@ export const AffirmationStudioView: React.FC<AffirmationStudioViewProps> = ({
                 value={step1Value}
                 onChange={(e) => setStep1Value(e.target.value)}
                 placeholder={`예: ${currentCategoryConfig.exampleStep1}`}
-                className="w-full p-4 rounded-2xl border border-outline/30 bg-surface text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-emerald-600/40 leading-relaxed"
+                className="w-full p-4 border-b-2 border-outline bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus:border-ink leading-relaxed resize-none"
               />
 
-              <div className="flex justify-end">
+              <div className="flex justify-end pt-2">
                 <button
                   disabled={!step1Value.trim()}
                   onClick={() => setStep(2)}
-                  className="px-6 py-3 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition-all flex items-center gap-1.5 shadow-md disabled:opacity-40 cursor-pointer"
+                  className="px-6 py-3 text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-30 bg-paper text-ink border border-outline"
+                  style={{ borderRadius: '2px' }}
+                  onMouseEnter={(e) => { if (!e.currentTarget.disabled) (e.currentTarget as HTMLButtonElement).style.background = 'var(--color-paper-deep)'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'var(--color-paper)'; }}
                 >
-                  <span>다음: 가치 이유 설명</span>
+                  <span>다음: 가치 이유</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
           )}
 
-          {/* STEP 2: Reason for Value */}
+          {/* STEP 2 */}
           {step === 2 && (
-            <div className="space-y-4 animate-fade-in">
+            <div className="space-y-5">
               <div>
-                <h3 className="text-lg font-bold text-on-surface mb-1">
-                  Step 2. 가치 이유 (Reasoning & Coherence)
+                <h3 className="text-lg font-bold text-ink font-serif mb-1.5">
+                  Step 2. 가치 이유
                 </h3>
-                <p className="text-xs text-on-surface/70">
-                  왜 그 가치가 나에게 그토록 중요한지 **자기 자신에게 진심으로 이유를 설명**해 보세요. (서사의 정합성 구축)
+                <p className="text-xs text-ink-soft leading-relaxed">
+                  왜 그 가치가 나에게 그토록 중요한지 <strong className="text-ink">자기 자신에게 진심으로 이유를 설명</strong>해 보세요.
                 </p>
               </div>
 
-              <div className="bg-emerald-500/5 p-3 rounded-xl border border-emerald-500/20 text-xs text-emerald-900">
-                💡 <strong>정해진 정의:</strong> "{step1Value}"
+              <div className="p-3 border-l-2 border-ink text-xs text-ink-soft bg-paper-deep" style={{ borderRadius: '2px' }}>
+                <span className="text-ink font-bold mr-1">정해진 정의:</span>
+                &ldquo;{step1Value}&rdquo;
               </div>
 
               <textarea
@@ -254,13 +263,15 @@ export const AffirmationStudioView: React.FC<AffirmationStudioViewProps> = ({
                 value={step2Reason}
                 onChange={(e) => setStep2Reason(e.target.value)}
                 placeholder="예: 외부 평가나 보상은 가변적이지만, 내가 스스로 정의한 성장은 내 존재 자체에 지속적인 의미와 평온을 주기 때문이다."
-                className="w-full p-4 rounded-2xl border border-outline/30 bg-surface text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-emerald-600/40 leading-relaxed"
+                className="w-full p-4 border-b-2 border-outline bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus:border-ink leading-relaxed resize-none"
               />
 
-              <div className="flex justify-between">
+              <div className="flex justify-between pt-2">
                 <button
                   onClick={() => setStep(1)}
-                  className="px-4 py-2.5 rounded-xl border border-outline/30 text-xs font-medium hover:bg-outline/10 flex items-center gap-1 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer bg-transparent text-ink-soft border border-transparent"
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'var(--color-paper-deep)'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'transparent'; }}
                 >
                   <ArrowLeft className="w-4 h-4" /> 이전
                 </button>
@@ -268,30 +279,33 @@ export const AffirmationStudioView: React.FC<AffirmationStudioViewProps> = ({
                 <button
                   disabled={!step2Reason.trim()}
                   onClick={() => setStep(3)}
-                  className="px-6 py-3 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition-all flex items-center gap-1.5 shadow-md disabled:opacity-40 cursor-pointer"
+                  className="px-6 py-3 text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-30 bg-paper text-ink border border-outline"
+                  style={{ borderRadius: '2px' }}
+                  onMouseEnter={(e) => { if (!e.currentTarget.disabled) (e.currentTarget as HTMLButtonElement).style.background = 'var(--color-paper-deep)'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'var(--color-paper)'; }}
                 >
-                  <span>다음: 실현 행동 계획</span>
+                  <span>다음: 실현 행동</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
           )}
 
-          {/* STEP 3: Action Plan & Time-Capsule Seal */}
+          {/* STEP 3 */}
           {step === 3 && (
-            <div className="space-y-5 animate-fade-in">
+            <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-bold text-on-surface mb-1">
-                  Step 3. 실현 및 행동 계획 (Action Plan & Consistency)
+                <h3 className="text-lg font-bold text-ink font-serif mb-1.5">
+                  Step 3. 실현 및 행동 계획
                 </h3>
-                <p className="text-xs text-on-surface/70">
+                <p className="text-xs text-ink-soft">
                   이 가치를 위해 과거에 한 노력, 현재 하는 노력, 그리고 앞으로 지속할 행동은 무엇인가요?
                 </p>
               </div>
 
-              <div className="bg-emerald-500/5 p-3 rounded-xl border border-emerald-500/20 text-xs text-emerald-900 space-y-1">
-                <div>🎯 <strong>가치:</strong> {step1Value}</div>
-                <div>💡 <strong>이유:</strong> {step2Reason}</div>
+              <div className="p-4 border-l-2 border-ink text-xs text-ink-soft bg-paper-deep space-y-1.5" style={{ borderRadius: '2px' }}>
+                <div><span className="text-ink font-bold">가치:</span> {step1Value}</div>
+                <div><span className="text-ink font-bold">이유:</span> {step2Reason}</div>
               </div>
 
               <textarea
@@ -299,44 +313,48 @@ export const AffirmationStudioView: React.FC<AffirmationStudioViewProps> = ({
                 value={step3Action}
                 onChange={(e) => setStep3Action(e.target.value)}
                 placeholder="예: 매주 주말 1시간 동안 타인의 성과와 나를 비교하지 않고, 오직 내 지난달과 현재의 성장을 기록하는 훈련을 지속한다."
-                className="w-full p-4 rounded-2xl border border-outline/30 bg-surface text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-emerald-600/40 leading-relaxed"
+                className="w-full p-4 border-b-2 border-outline bg-transparent text-base text-ink placeholder:text-ink-soft focus:outline-none focus:border-ink leading-relaxed resize-none"
               />
 
-              {/* Time Capsule Period Select */}
-              <div className="pt-2 space-y-2">
-                <label className="block text-xs font-bold text-emerald-800">
-                  봉인 주기 설정 (Time Capsule)
+              {/* Period Select */}
+              <div className="pt-2 space-y-3">
+                <label className="block text-xs font-bold text-ink tracking-wide">
+                  봉인 주기 — 타임캡슐
                 </label>
                 <div className="flex gap-3">
                   <button
                     type="button"
                     onClick={() => setSealedPeriod('6개월')}
-                    className={`flex-1 py-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                    className={`flex-1 py-3 text-xs font-semibold transition-all cursor-pointer ${
                       sealedPeriod === '6개월'
-                        ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
-                        : 'bg-surface border-outline/30 text-on-surface/70'
+                        ? 'bg-ink text-paper border border-ink'
+                        : 'bg-paper text-ink border border-outline'
                     }`}
+                    style={{ borderRadius: '2px' }}
                   >
-                    6개월 후 타임캡슐 오픈
+                    6개월 후 오픈
                   </button>
                   <button
                     type="button"
                     onClick={() => setSealedPeriod('1년')}
-                    className={`flex-1 py-2.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                    className={`flex-1 py-3 text-xs font-semibold transition-all cursor-pointer ${
                       sealedPeriod === '1년'
-                        ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm'
-                        : 'bg-surface border-outline/30 text-on-surface/70'
+                        ? 'bg-ink text-paper border border-ink'
+                        : 'bg-paper text-ink border border-outline'
                     }`}
+                    style={{ borderRadius: '2px' }}
                   >
-                    1년 후 타임캡슐 오픈
+                    1년 후 오픈
                   </button>
                 </div>
               </div>
 
-              <div className="flex justify-between pt-2">
+              <div className="flex justify-between pt-3 border-t border-outline-variant">
                 <button
                   onClick={() => setStep(2)}
-                  className="px-4 py-2.5 rounded-xl border border-outline/30 text-xs font-medium hover:bg-outline/10 flex items-center gap-1 transition-colors cursor-pointer"
+                  className="px-4 py-2.5 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer bg-transparent text-ink-soft border border-transparent"
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'var(--color-paper-deep)'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'transparent'; }}
                 >
                   <ArrowLeft className="w-4 h-4" /> 이전
                 </button>
@@ -344,10 +362,13 @@ export const AffirmationStudioView: React.FC<AffirmationStudioViewProps> = ({
                 <button
                   disabled={!step3Action.trim()}
                   onClick={handleFinishStory}
-                  className="px-7 py-3.5 rounded-2xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition-all flex items-center gap-2 shadow-lg disabled:opacity-40 cursor-pointer scale-[1.02]"
+                  className="px-7 py-3.5 text-sm font-bold flex items-center gap-2 transition-all cursor-pointer disabled:opacity-30 bg-ink text-paper border border-ink"
+                  style={{ borderRadius: '2px' }}
+                  onMouseEnter={(e) => { if (!e.currentTarget.disabled) (e.currentTarget as HTMLButtonElement).style.background = 'var(--color-on-paper-container)'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'var(--color-ink)'; }}
                 >
-                  <Lock className="w-4 h-4 text-emerald-300" />
-                  <span>스토리 완료 및 타임캡슐 봉인하기</span>
+                  <Lock className="w-4 h-4" />
+                  <span>스토어리 완료 및 타임캡슐 봉인</span>
                 </button>
               </div>
             </div>

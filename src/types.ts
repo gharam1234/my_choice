@@ -2,6 +2,25 @@ export type TabType = 'home' | 'notes' | 'studio' | 'timeline' | 'tracker' | 'me
 
 export type AffirmationCategory = '자아실현' | '가족' | '직업/일' | '건강' | '행복';
 
+export interface SomaticActionRoutine {
+  id: string;
+  triggerEmotion: string; // e.g. "화/분노가 올라올 때"
+  somaticAnchor: string;  // e.g. "발바닥 닿는 느낌 & 턱/어깨 힘 풀기"
+  valueAction: string;    // e.g. "존중의 마음으로 확인 질문 1개 하기"
+  coreValue: string;      // e.g. "존중", "성장", "가족의 안정"
+  createdAt: string;
+}
+
+export interface ABCDEJournalNote {
+  id: string;
+  adversity: string;       // A: 사건 (객관적 사실)
+  belief: string;          // B: 내 안의 부정적 소설/믿음
+  consequence: string;     // C: 결과 (감정 및 회피 행동)
+  disputation: string;     // D: 반박 질문 및 인식 전환
+  energizedStory: string;  // E: 주도적인 새로운 자율 스토리
+  createdAt: string;
+}
+
 export interface AffirmationStory {
   id: string;
   category: AffirmationCategory;
@@ -77,4 +96,3 @@ export interface WhatIHaveVsAmItem {
   whatIAm: string; // e.g. "이를 알아차리고 언제나 온전히 빛나는 자율적 의식"
   createdAt: string;
 }
-

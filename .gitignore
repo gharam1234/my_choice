@@ -8,3 +8,4 @@ coverage/
 !.env.example
 .next/
 npm_cache/
+*.tsbuildinfo

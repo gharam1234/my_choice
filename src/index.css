@@ -1,69 +1,124 @@
 @import "tailwindcss";
 
 @theme {
-  /* === Material Design 3 기반 커스텀 색상 토큰 === */
+  /* === 종이 결 (Paper) 색상 토큰 === */
+  /* DESIGN.md §2: 4색 팔레트 — 다크모드 없음, 종이 결만 */
 
-  /* Primary - 인디고/바이올렛 계열 */
-  --color-primary: #4f46e5;
-  --color-on-primary: #ffffff;
-  --color-primary-container: #e0e7ff;
-  --color-on-primary-container: #1e1b4b;
-  --color-primary-fixed: #e0e7ff;
-  --color-primary-fixed-dim: #a5b4fc;
-  --color-inverse-primary: #818cf8;
-  --color-surface-tint: #4f46e5;
+  /* Paper — 따뜻한 미색 종이 + 음영 */
+  --color-paper: #F7F4EE;
+  --color-paper-deep: #EFEADF;
+  --color-on-paper: #1B1A17;
+  --color-paper-container: #F2EDE3;
+  --color-on-paper-container: #2A2823;
+  --color-paper-fixed: #FFFCF4;
+  --color-paper-fixed-dim: #E5DFD1;
+  --color-inverse-paper: #1B1A17;
+  --color-surface-tint: #7A4A2B;
 
-  /* Secondary - 에메랄드 계열 */
-  --color-secondary: #059669;
-  --color-on-secondary: #ffffff;
-  --color-secondary-container: #d1fae5;
-  --color-on-secondary-container: #064e3b;
+  /* Ink — 보조 텍스트·메타 */
+  --color-ink: #1B1A17;
+  --color-on-ink: #F7F4EE;
+  --color-ink-container: rgba(27, 26, 23, 0.06);
+  --color-on-ink-container: #5C5852;
 
-  /* Tertiary - 앰버 계열 */
-  --color-tertiary: #d97706;
-  --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #fef3c7;
-  --color-on-tertiary-container: #78350f;
+  /* Accent — 차분한 탄 (茶), 화면당 1번만 */
+  --color-accent: #7A4A2B;
+  --color-on-accent: #F7F4EE;
+  --color-accent-container: rgba(122, 74, 43, 0.10);
+  --color-on-accent-container: #5A3320;
+  --color-accent-fixed: #C8916B;
+  --color-accent-fixed-dim: #A06A45;
+  --color-inverse-accent: #C8916B;
 
-  /* Error */
-  --color-error: #dc2626;
-  --color-on-error: #ffffff;
-  --color-error-container: #fee2e2;
-  --color-on-error-container: #7f1d1d;
+  /* Status On — 진행·완료 (짙은 잎색) */
+  --color-status-on: #4A6B4A;
+  --color-on-status-on: #F7F4EE;
+  --color-status-on-container: rgba(74, 107, 74, 0.10);
+  --color-on-status-on-container: #335033;
 
-  /* Surface / Background */
-  --color-background: #f8f9fc;
-  --color-on-background: #1a1b2e;
-  --color-surface: #ffffff;
-  --color-on-surface: #1a1b2e;
-  --color-surface-variant: #e8eaf0;
-  --color-on-surface-variant: #44475a;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f1f3f9;
-  --color-surface-container: #e8eaf0;
-  --color-surface-container-high: #dde0ea;
-  --color-surface-container-highest: #d2d5e2;
-  --color-inverse-surface: #2e3047;
-  --color-inverse-on-surface: #f0f0f8;
+  /* Error (minimal) */
+  --color-error: #8B3A2A;
+  --color-on-error: #F7F4EE;
+  --color-error-container: rgba(139, 58, 42, 0.08);
+  --color-on-error-container: #6E2D1F;
 
-  /* Outline */
-  --color-outline: #9395a5;
-  --color-outline-variant: #c8cadb;
+  /* Surface / Background — 종이결 라이트 (잉크 → 종이로 뒤집힘) */
+  --color-background: #F7F4EE;
+  --color-on-background: #1B1A17;
+  --color-surface: #EFEADF;
+  --color-on-surface: #1B1A17;
+  --color-surface-variant: #E5DFD1;
+  --color-on-surface-variant: #5C5852;
+  --color-surface-container-lowest: #FFFCF4;
+  --color-surface-container-low: #F7F4EE;
+  --color-surface-container: #F2EDE3;
+  --color-surface-container-high: #EAE3D4;
+  --color-surface-container-highest: #E0D8C6;
+  --color-inverse-surface: #1B1A17;
+  --color-inverse-on-surface: #F7F4EE;
 
-  /* Shadow / Scrim */
-  --color-shadow: #000000;
-  --color-scrim: #000000;
+  /* Outline — 종이의 1px 라인 */
+  --color-outline: #D9D2C2;
+  --color-outline-variant: #E5DFD1;
 
-  /* === Fonts === */
-  --font-sans: "Inter", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  /* Shadow / Scrim — 종이 위 거의 없는 그림자 */
+  --color-shadow: rgba(27, 26, 23, 0.08);
+  --color-scrim: rgba(27, 26, 23, 0.5);
+
+  /* Status Off (비활성) */
+  --color-status-off: #B8B0A0;
+
+  /* === Fonts === 종이결 라이트에는 세리프 본문 + 산스 보조 */
+  --font-sans: "Pretendard", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Serif KR", "Iowan Old Style", "Apple SD Gothic Neo", serif;
+  --font-mono: "IBM Plex Mono KR", "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* 기본 HTML/Body 스타일 */
-html,
-body {
+/* ===================================================
+   Base Reset
+=================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
   font-family: var(--font-sans);
   background-color: var(--color-background);
   color: var(--color-on-background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-outline) transparent;
+}
+
+/* 종이 결의 얇은 1px 라인 스크롤바 */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-outline);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-soft);
+}
+
+/* ===================================================
+   flip-card 3D 유틸리티 (HomeView 리프레이밍 카드 전용)
+   — DESIGN.md §3 모션 원칙 준수
+=================================================== */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
 }

@@ -16,13 +16,13 @@ export const AddChoiceModal: React.FC<AddChoiceModalProps> = ({ onClose, onAdd }
   const [iconName, setIconName] = useState<ChoiceEntry['iconName']>('check_circle');
 
   const icons: { id: ChoiceEntry['iconName']; label: string; icon: React.ReactNode }[] = [
-    { id: 'restaurant', label: '식사/메뉴', icon: <Utensils className="w-5 h-5" /> },
-    { id: 'front_hand', label: '거절/경계', icon: <Hand className="w-5 h-5" /> },
-    { id: 'directions_walk', label: '휴식/산책', icon: <Footprints className="w-5 h-5" /> },
+    { id: 'restaurant', label: '식사', icon: <Utensils className="w-5 h-5" /> },
+    { id: 'front_hand', label: '거절', icon: <Hand className="w-5 h-5" /> },
+    { id: 'directions_walk', label: '휴식', icon: <Footprints className="w-5 h-5" /> },
     { id: 'coffee', label: '기분전환', icon: <Coffee className="w-5 h-5" /> },
     { id: 'book', label: '자기계발', icon: <BookOpen className="w-5 h-5" /> },
     { id: 'favorite', label: '자기돌봄', icon: <Heart className="w-5 h-5" /> },
-    { id: 'check_circle', label: '기타 선택', icon: <CheckCircle2 className="w-5 h-5" /> },
+    { id: 'check_circle', label: '기타', icon: <CheckCircle2 className="w-5 h-5" /> },
   ];
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -42,13 +42,14 @@ export const AddChoiceModal: React.FC<AddChoiceModalProps> = ({ onClose, onAdd }
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 animate-fadeIn">
-      <div className="bg-surface-container-lowest rounded-[28px] max-w-lg w-full p-6 md:p-8 shadow-2xl border border-surface-variant/40 flex flex-col gap-6 relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 font-sans" style={{ background: 'var(--color-scrim)' }}>
+      <div className="bg-paper border border-outline max-w-lg w-full p-6 md:p-8 flex flex-col gap-6 relative" style={{ borderRadius: '4px', boxShadow: 'var(--shadow-page)' }}>
         <div className="flex justify-between items-center">
-          <h2 className="text-2xl font-bold text-primary">소소한 선택 기록하기</h2>
+          <h2 className="text-2xl font-bold text-ink font-serif">소소한 선택 기록</h2>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-surface-container-low text-on-surface-variant"
+            className="p-1.5 hover:bg-paper-deep text-ink-soft cursor-pointer"
+            style={{ borderRadius: '50%' }}
           >
             <X className="w-6 h-6" />
           </button>
@@ -56,8 +57,8 @@ export const AddChoiceModal: React.FC<AddChoiceModalProps> = ({ onClose, onAdd }
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <div>
-            <label className="block text-xs font-bold text-on-surface-variant mb-2">
-              카테고리 아이콘
+            <label className="block text-xs font-bold tracking-wider uppercase text-ink-soft mb-3">
+              카테고리
             </label>
             <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
               {icons.map((item) => (
@@ -65,11 +66,12 @@ export const AddChoiceModal: React.FC<AddChoiceModalProps> = ({ onClose, onAdd }
                   type="button"
                   key={item.id}
                   onClick={() => setIconName(item.id)}
-                  className={`p-2.5 rounded-xl border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
+                  className={`p-2.5 flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer border ${
                     iconName === item.id
-                      ? 'bg-primary-container text-on-primary-container border-primary font-bold'
-                      : 'border-outline-variant/40 text-on-surface-variant hover:bg-surface-container-low'
+                      ? 'bg-ink text-paper border-ink'
+                      : 'bg-paper text-ink border-outline hover:bg-paper-deep'
                   }`}
+                  style={{ borderRadius: '2px' }}
                   title={item.label}
                 >
                   {item.icon}
@@ -81,19 +83,20 @@ export const AddChoiceModal: React.FC<AddChoiceModalProps> = ({ onClose, onAdd }
 
           <div className="grid grid-cols-3 gap-3">
             <div className="col-span-1">
-              <label className="block text-xs font-bold text-on-surface-variant mb-1">
+              <label className="block text-xs font-bold tracking-wider uppercase text-ink-soft mb-2">
                 시간
               </label>
               <input
                 type="text"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
-                className="w-full bg-surface-container-low border border-surface-variant rounded-xl p-3 text-sm text-on-surface font-semibold"
+                className="w-full bg-transparent border border-outline text-sm text-ink p-3 font-mono focus:outline-none focus:border-ink"
+                style={{ borderRadius: '2px' }}
               />
             </div>
 
             <div className="col-span-2">
-              <label className="block text-xs font-bold text-on-surface-variant mb-1">
+              <label className="block text-xs font-bold tracking-wider uppercase text-ink-soft mb-2">
                 선택 제목
               </label>
               <input
@@ -102,21 +105,23 @@ export const AddChoiceModal: React.FC<AddChoiceModalProps> = ({ onClose, onAdd }
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="예: 점심 메뉴 내 취향대로 고르기"
-                className="w-full bg-surface-container-low border border-surface-variant rounded-xl p-3 text-sm text-on-surface"
+                className="w-full bg-transparent border border-outline text-sm text-ink p-3 focus:outline-none focus:border-ink placeholder:text-ink-soft/60"
+                style={{ borderRadius: '2px' }}
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-on-surface-variant mb-1">
-              주도적인 선택에 대한 회고
+            <label className="block text-xs font-bold tracking-wider uppercase text-ink-soft mb-2">
+              주도적 선택에 대한 회고
             </label>
             <textarea
               rows={3}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="주변의 눈치를 보지 않고 내 선택에 확신을 가진 순간의 소감을 적어보세요..."
-              className="w-full bg-surface-container-low border border-surface-variant rounded-xl p-3 text-sm text-on-surface resize-none"
+              placeholder="주변의 눈치를 보지 않고 내 선택에 확신을 가진 순간의 소감을 적어보세요…"
+              className="w-full bg-transparent border border-outline text-sm text-ink p-3 resize-none focus:outline-none focus:border-ink placeholder:text-ink-soft/60 leading-relaxed"
+              style={{ borderRadius: '2px' }}
             />
           </div>
 
@@ -124,13 +129,15 @@ export const AddChoiceModal: React.FC<AddChoiceModalProps> = ({ onClose, onAdd }
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 rounded-full text-sm font-medium text-on-surface-variant hover:bg-surface-container-low"
+              className="px-5 py-2.5 text-sm font-medium text-ink-soft hover:bg-paper-deep cursor-pointer"
+              style={{ borderRadius: '999px' }}
             >
               취소
             </button>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-full text-sm font-medium bg-primary text-on-primary hover:bg-primary-container transition-colors shadow-sm"
+              className="px-6 py-2.5 text-sm font-semibold bg-ink text-paper border border-ink transition-colors cursor-pointer hover:bg-on-paper-container"
+              style={{ borderRadius: '999px' }}
             >
               저장하기
             </button>
